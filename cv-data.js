@@ -13,7 +13,7 @@ window.CV_DATA = {
   photo: "./profile.jpg",
   role: "Cloud Engineer",
   tagline:
-    "CSE Student | Aspiring AWS & DevOps Engineer | Cloud Infrastructure",
+    "CSE Student | Aspiring AWS & DevOps Engineer | Cloud Infrastructure | Problem Solver | Exploring Tech & Innovation",
   location: "Bhubaneswar, Odisha, India · Open to Remote",
   availability: "Open to cloud & internship roles",
   email: "mkhanmustak06@gmail.com",
