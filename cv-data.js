@@ -128,7 +128,16 @@ window.CV_DATA = {
       year: "10/2026",
       description:
         "Cloud-based recruitment platform designed to simplify hiring workflows, improve candidate management, and streamline communication between recruiters and job applicants.",
-      tags: ["Cloud Computing", "Web Platform", "AWS", "CUTM"],
+      tags: ["Cloud Computing", "Web Platform", "AWS"],
+      liveUrl: "",
+      codeUrl: ""
+    },
+    {
+      title: "AR-Navigate – Augmented Reality Navigation System",
+      year: "08/2026",
+      description:
+        "Hackathon-built AR navigation application combining location tracking and augmented reality to deliver intuitive real-world directions, collaboratively designed and pitched to mentors and judges.",
+      tags: ["Augmented Reality", "Location Tracking", "Hackathon", "UX Design"],
       liveUrl: "",
       codeUrl: ""
     },
