@@ -16,7 +16,7 @@ window.CV_DATA = {
   location: "Balasore, Odisha, India · Open to Remote",
   availability: "Open to cloud & internship roles",
   email: "mkhanmustak06@gmail.com",
-  phone: "+91 9937763022",
+  phone: "",
   website: "",
   linkedin: "https://www.linkedin.com/in/mustakkhan66",
   github: "",
@@ -88,7 +88,7 @@ window.CV_DATA = {
       kicker: "GET IN TOUCH",
       headline: "Let's Work Together",
       subline: "mkhanmustak06@gmail.com",
-      detail: "linkedin.com/in/mustakkhan66 · +91 9937763022",
+      detail: "linkedin.com/in/mustakkhan66",
       accent: "#3b82f6"
     }
   ],
