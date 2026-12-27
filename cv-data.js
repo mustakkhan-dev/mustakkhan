@@ -27,12 +27,6 @@ window.CV_DATA = {
   summary:
     "Aspiring Cloud Engineer and Computer Science student with solid practical knowledge of AWS infrastructure, cloud fundamentals, virtualization, networking, Python, and SQL. Known for quickly absorbing new technologies and translating them into functional projects. Looking to apply these skills in a collaborative environment to help build and optimize cloud solutions.",
 
-  stats: [
-    { value: "3", label: "Cloud & DevOps projects" },
-    { value: "10+", label: "AWS & DevOps tools" },
-    { value: "1", label: "Cloud internship (1Stop)" }
-  ],
-
   /**
    * VIDEO CV SOURCE
    *   "reel"    -> Built-in clean animated HD showreel (exports .webm!)

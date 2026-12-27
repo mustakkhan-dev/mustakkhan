@@ -101,16 +101,6 @@
       }
     }
 
-    el("statsGrid").innerHTML = (data.stats || [])
-      .map(
-        (stat) => `
-        <div class="stat-item">
-          <p class="stat-value">${escapeHtml(stat.value)}</p>
-          <p class="stat-label">${escapeHtml(stat.label)}</p>
-        </div>`
-      )
-      .join("");
-
     el("experienceList").innerHTML = (data.experience || [])
       .map(
         (item) => `
