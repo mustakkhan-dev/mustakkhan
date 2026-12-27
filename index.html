@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mustak Khan — Cloud Engineer | Video CV &amp; Portfolio</title>
+  <meta name="description" content="Portfolio and Video CV of Mustak Khan — Cloud Engineer &amp; B.Tech CSE student specializing in AWS, cloud networking, and DevOps.">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem("color-scheme");
+      document.querySelector('meta[name="color-scheme"]').content = saved ?? "light dark";
+    } catch (_) {
+      /* Ignore storage access errors */
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <span class="brand-mark" id="brandInitials">MK</span>
+        <span class="brand-name" id="brandName">Mustak Khan</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-ghost btn-sm" id="openCustomizeBtn" aria-label="Customize CV details and theme">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <span>Customize</span>
+        </button>
+        <button type="button" class="btn btn-primary btn-sm" id="printBtn">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          <span id="resumeBtnLabel">Download CV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Executive Hero + Clean Video CV Player -->
+    <section class="hero" aria-labelledby="heroName">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="availability">
+            <span class="availability-dot" aria-hidden="true"></span>
+            <span id="availabilityText">Open to cloud &amp; internship roles</span>
+          </p>
+
+          <h1 class="hero-name" id="heroName">Mustak Khan</h1>
+          <p class="hero-role" id="heroRole">Cloud Engineer</p>
+          <p class="hero-tagline" id="heroTagline">
+            Computer Science student passionate about Cloud Computing, AWS infrastructure, networking, and automated CI/CD deployments.
+          </p>
+
+          <p class="hero-meta">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+            <span id="heroLocation">Balasore, Odisha, India · Open to Remote</span>
+          </p>
+
+          <div class="hero-ctas">
+            <button type="button" class="btn btn-primary" id="heroWatchBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+              <span>Play Video CV</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="copyEmailBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span>Copy Email</span>
+            </button>
+          </div>
+
+          <div class="social-row" id="socialLinks"></div>
+        </div>
+
+        <!-- Minimalist Video CV Frame -->
+        <div class="video-column" id="reel">
+          <div class="video-frame">
+            <div class="video-viewport">
+              <canvas id="reelCanvas" width="1280" height="720" aria-label="Animated Video CV Showreel"></canvas>
+              <video id="nativeVideo" controls playsinline preload="metadata" hidden></video>
+              <iframe id="embedVideo" title="Video CV Player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen hidden></iframe>
+
+              <button type="button" class="video-play-overlay" id="centerPlayBtn" aria-label="Play Video CV">
+                <span class="play-circle">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="7 4 21 12 7 20 7 4"></polygon></svg>
+                </span>
+                <span class="play-caption" id="posterLabel">Play Video CV · 0:30</span>
+              </button>
+            </div>
+
+            <div class="video-toolbar" id="reelControls">
+              <button type="button" class="icon-btn control-play" id="togglePlayBtn" aria-label="Play video CV">
+                <svg class="icon-play" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+                <svg class="icon-pause is-hidden" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" hidden><rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect></svg>
+              </button>
+
+              <div class="scrubber-wrap">
+                <label class="sr-only" for="reelScrubber">Video CV timeline</label>
+                <input type="range" id="reelScrubber" min="0" max="1000" value="0" step="1">
+              </div>
+
+              <span class="timecode" id="timecode">0:00 / 0:30</span>
+
+              <button type="button" class="icon-btn" id="openCinemaBtn" aria-label="Open fullscreen theater mode" title="Fullscreen">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+              </button>
+
+              <button type="button" class="btn-export" id="exportWebmBtn" title="Download this animated CV reel as a .webm video file">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span id="exportLabel">Save Video</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="chapter-tabs" id="chapterPills" role="group" aria-label="Video CV chapters"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary + Key Metrics Band -->
+    <section class="section" id="about" aria-labelledby="aboutHeading">
+      <div class="container">
+        <div class="about-grid reveal-item">
+          <div>
+            <p class="section-label">About</p>
+            <h2 class="section-title" id="aboutHeading">Summary</h2>
+          </div>
+          <p class="about-text" id="summaryText"></p>
+        </div>
+
+        <div class="stats-bar reveal-item" id="statsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experience" aria-labelledby="experienceHeading">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <p class="section-label">Career</p>
+          <h2 class="section-title" id="experienceHeading">Experience</h2>
+        </div>
+
+        <ol class="timeline" id="experienceList"></ol>
+      </div>
+    </section>
+
+    <!-- Featured Projects -->
+    <section class="section" id="projects" aria-labelledby="projectsHeading">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <p class="section-label">Work</p>
+          <h2 class="section-title" id="projectsHeading">Selected Projects</h2>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills" aria-labelledby="skillsHeading">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <p class="section-label">Capabilities</p>
+          <h2 class="section-title" id="skillsHeading">Skills &amp; Technologies</h2>
+        </div>
+
+        <div class="skills-grid" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section class="section" id="education" aria-labelledby="educationHeading">
+      <div class="container">
+        <div class="section-head reveal-item">
+          <p class="section-label">Background</p>
+          <h2 class="section-title" id="educationHeading">Education &amp; Certifications</h2>
+        </div>
+
+        <div class="education-list" id="educationList"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-contact" id="contact" aria-labelledby="contactHeading">
+      <div class="container">
+        <div class="contact-band reveal-item">
+          <div>
+            <p class="section-label">Contact</p>
+            <h2 class="section-title contact-title" id="contactHeading">Let's connect.</h2>
+            <p class="contact-copy">
+              Available for full-time opportunities, product engineering roles, and remote collaborations.
+            </p>
+          </div>
+          <div class="contact-actions">
+            <a class="btn btn-primary" id="emailLink" href="mailto:mkhanmustak06@gmail.com">
+              <span id="contactEmailText">mkhanmustak06@gmail.com</span>
+            </a>
+            <button type="button" class="btn btn-secondary" id="contactCopyBtn">Copy Address</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footerCopy">© 2026 Mustak Khan</p>
+      <div class="footer-links" id="footerLinks"></div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Theater Video Modal -->
+  <dialog id="cinemaDialog" closedby="any" aria-labelledby="cinemaTitle">
+    <div class="dialog-header">
+      <h1 id="cinemaTitle" class="dialog-title">Video CV</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" aria-label="Close fullscreen video">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </form>
+    </div>
+    <div class="cinema-body">
+      <canvas id="cinemaCanvas" width="1280" height="720" aria-label="Fullscreen animated Video CV"></canvas>
+      <video id="cinemaVideo" controls playsinline hidden></video>
+      <iframe id="cinemaEmbed" title="Fullscreen Video CV" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen hidden></iframe>
+    </div>
+    <div class="cinema-controls" id="cinemaControls">
+      <button type="button" class="btn btn-primary btn-sm" id="cinemaPlayBtn">Play</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="cinemaRestartBtn">Restart</button>
+      <span class="timecode" id="cinemaTimecode">0:00 / 0:30</span>
+    </div>
+  </dialog>
+
+  <!-- Customize & Theme Modal -->
+  <dialog id="customizeDialog" closedby="any" aria-labelledby="customizeTitle">
+    <div class="dialog-header">
+      <h1 id="customizeTitle" class="dialog-title">Customize CV</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" aria-label="Close customizer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </form>
+    </div>
+
+    <div class="dialog-body">
+      <div class="field-group">
+        <span class="field-label">Appearance</span>
+        <div class="segmented" role="radiogroup" aria-label="Color theme">
+          <button type="button" class="seg-btn" data-scheme="system" id="schemeSystem">System</button>
+          <button type="button" class="seg-btn" data-scheme="light" id="schemeLight">Light</button>
+          <button type="button" class="seg-btn" data-scheme="dark" id="schemeDark">Dark</button>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <label class="field">
+          <span class="field-label">Full Name</span>
+          <input type="text" id="inputName" autocomplete="name">
+        </label>
+        <label class="field">
+          <span class="field-label">Role / Title</span>
+          <input type="text" id="inputRole">
+        </label>
+        <label class="field field-full">
+          <span class="field-label">Headline Summary</span>
+          <input type="text" id="inputTagline">
+        </label>
+        <label class="field">
+          <span class="field-label">Location</span>
+          <input type="text" id="inputLocation">
+        </label>
+        <label class="field">
+          <span class="field-label">Email</span>
+          <input type="email" id="inputEmail" autocomplete="email">
+        </label>
+        <label class="field">
+          <span class="field-label">Video Source</span>
+          <select id="inputVideoMode">
+            <option value="reel">Built-in Animated Showreel</option>
+            <option value="youtube">YouTube Link</option>
+            <option value="mp4">Local / Hosted MP4 Video</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Video URL</span>
+          <input type="url" id="inputVideoUrl" placeholder="https://youtube.com/watch?v=...">
+        </label>
+        <label class="field field-full">
+          <span class="field-label">Preview Your Own Video File (stays local in your browser)</span>
+          <input type="file" id="inputVideoFile" accept="video/mp4,video/webm,video/quicktime">
+        </label>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="downloadConfigBtn">Download cv-data.js</button>
+        <button type="button" class="btn btn-primary btn-sm" id="applyCustomBtn">Apply Changes</button>
+      </div>
+      <p class="hint-text">
+        Edit live to preview and export a personalized video, then download <code>cv-data.js</code> and upload to GitHub Pages.
+      </p>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="cv-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

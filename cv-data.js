@@ -1,0 +1,181 @@
+/**
+ * ============================================================
+ *  VIDEO CV CONFIGURATION — MUSTAK KHAN
+ * ============================================================
+ *  Edit this single file anytime to update your live portfolio.
+ *  Tip: Click "Customize" in the header to edit live and
+ *  download an updated cv-data.js file.
+ */
+
+window.CV_DATA = {
+  name: "Mustak Khan",
+  initials: "MK",
+  role: "Cloud Engineer",
+  tagline:
+    "Computer Science student passionate about Cloud Computing, AWS infrastructure, networking, and automated CI/CD deployments.",
+  location: "Balasore, Odisha, India · Open to Remote",
+  availability: "Open to cloud & internship roles",
+  email: "mkhanmustak06@gmail.com",
+  phone: "+91 9937763022",
+  website: "",
+  linkedin: "https://www.linkedin.com/in/mustakkhan66",
+  github: "",
+  resumeLabel: "Download CV",
+
+  summary:
+    "I am a Computer Science student with a strong interest in Cloud Computing and AWS. I have hands-on knowledge of cloud fundamentals, virtualization, networking, core AWS services, Python, and SQL. As a fast learner who enjoys exploring new technologies and building practical projects, I aim to grow a career in cloud engineering while contributing meaningful value to a team.",
+
+  stats: [
+    { value: "3", label: "Cloud & DevOps projects" },
+    { value: "10+", label: "AWS & DevOps tools" },
+    { value: "1", label: "Cloud internship (1Stop)" },
+    { value: "B.Tech", label: "CSE · 2024 – Present" }
+  ],
+
+  /**
+   * VIDEO CV SOURCE
+   *   "reel"    -> Built-in clean animated HD showreel (exports .webm!)
+   *   "mp4"     -> Your own recorded video file (e.g. src: "./intro.mp4")
+   *   "youtube" -> YouTube link (e.g. src: "https://www.youtube.com/watch?v=...")
+   *   "vimeo"   -> Vimeo link (e.g. src: "https://vimeo.com/...")
+   */
+  video: {
+    type: "reel",
+    src: "",
+    durationSeconds: 30
+  },
+
+  reelChapters: [
+    {
+      time: "0:00",
+      label: "Intro",
+      kicker: "VIDEO CV · 2026",
+      headline: "Mustak Khan",
+      subline: "Cloud Engineer · B.Tech CSE",
+      detail: "Balasore, Odisha, India · Open to Remote",
+      accent: "#3b82f6"
+    },
+    {
+      time: "0:06",
+      label: "Cloud",
+      kicker: "EXPERIENCE · 1STOP",
+      headline: "Cloud Computing Intern",
+      subline: "Hands-on with AWS EC2, S3, VPC, IAM, CloudTrail & Cognito",
+      detail: "06/2026 – 07/2026 · Remote",
+      accent: "#10b981"
+    },
+    {
+      time: "0:12",
+      label: "Projects",
+      kicker: "FEATURED WORK",
+      headline: "CloudOps Nexus & RecruitIQ",
+      subline: "End-to-end CI/CD, AWS Cognito auth & cloud platforms",
+      detail: "Jenkins · Docker · Kubernetes · Terraform",
+      accent: "#60a5fa"
+    },
+    {
+      time: "0:18",
+      label: "Skills",
+      kicker: "CORE STACK",
+      headline: "AWS · Python · Java · SQL",
+      subline: "EC2, VPC, IAM, S3, Lambda, Cognito, MySQL & DynamoDB",
+      detail: "Git · GitHub · AWS CLI · Prometheus · Grafana",
+      accent: "#94a3b8"
+    },
+    {
+      time: "0:24",
+      label: "Contact",
+      kicker: "GET IN TOUCH",
+      headline: "Let's Work Together",
+      subline: "mkhanmustak06@gmail.com",
+      detail: "linkedin.com/in/mustakkhan66 · +91 9937763022",
+      accent: "#3b82f6"
+    }
+  ],
+
+  experience: [
+    {
+      role: "Cloud Computing Intern",
+      company: "1Stop",
+      period: "06/2026 – 07/2026",
+      location: "Remote",
+      highlights: [
+        "Gained practical experience in cloud computing working with AWS services such as EC2, S3, VPC, IAM, and CloudTrail.",
+        "Set up and managed cloud resources to support application deployment and cloud operations.",
+        "Configured AWS networking including VPCs, subnets, route tables, and security groups.",
+        "Used AWS CLI and SDK tools to manage and interact with cloud infrastructure.",
+        "Implemented authentication solutions using Amazon Cognito and explored application deployment with the LAMP stack."
+      ]
+    }
+  ],
+
+  projects: [
+    {
+      title: "CloudOps Nexus – CI/CD Pipeline",
+      year: "10/2026",
+      description:
+        "End-to-end CI/CD pipeline automating application building, testing, and deployment using Jenkins, Docker, Kubernetes, and AWS — with Terraform provisioning and Prometheus & Grafana monitoring.",
+      tags: ["Jenkins", "Docker", "Kubernetes", "AWS", "Terraform", "Grafana"],
+      liveUrl: "",
+      codeUrl: ""
+    },
+    {
+      title: "AWS Cognito User Login System",
+      year: "06/2026 – 07/2026",
+      description:
+        "Secure login and user authentication system built with Amazon Cognito User Pools and Hosted UI integrated into a Laravel web application for seamless sign-in and access management.",
+      tags: ["Amazon Cognito", "AWS", "Laravel", "Authentication"],
+      liveUrl: "",
+      codeUrl: ""
+    },
+    {
+      title: "RecruitIQ – Intelligent Recruitment Platform",
+      year: "10/2026",
+      description:
+        "Cloud-based recruitment platform designed to simplify hiring workflows, improve candidate management, and streamline communication between recruiters and job applicants.",
+      tags: ["Cloud Computing", "Web Platform", "AWS", "CUTM"],
+      liveUrl: "",
+      codeUrl: ""
+    }
+  ],
+
+  skills: [
+    {
+      category: "Cloud & AWS",
+      items: ["AWS", "EC2", "VPC", "IAM", "S3", "Lambda", "Cognito", "CloudTrail"]
+    },
+    {
+      category: "Programming & Databases",
+      items: ["Python", "Java", "C", "SQL", "MySQL", "DynamoDB"]
+    },
+    {
+      category: "DevOps & Automation",
+      items: ["Jenkins", "Docker", "Kubernetes", "Terraform", "Prometheus", "Grafana"]
+    },
+    {
+      category: "Tools & Platforms",
+      items: ["Git", "GitHub", "AWS CLI", "AWS SDK", "LAMP Stack", "VS Code"]
+    }
+  ],
+
+  education: [
+    {
+      degree: "B.Tech in Computer Science & Engineering",
+      institution: "Centurion University of Technology and Management, Bhubaneswar, India",
+      period: "2024 – Present",
+      detail: ""
+    },
+    {
+      degree: "Higher Secondary (Pure Science), CHSE",
+      institution: "NIST Higher Secondary School, Balasore, India",
+      period: "2022 – 2024",
+      detail: ""
+    },
+    {
+      degree: "Matriculation, BSE",
+      institution: "Bholanath Vidyapitha School, Chandaneswar, Balasore",
+      period: "2021 – 2022",
+      detail: ""
+    }
+  ]
+};
