@@ -627,7 +627,6 @@
     const brandInit = el("brandInitials");
     const modalImg = el("modalPhotoImg");
     const modalFallback = el("modalPhotoFallback");
-    const hint = el("photoModalHint");
     const initials = data.initials || deriveInitials(data.name);
 
     el("photoDialogTitle").textContent = data.name;
@@ -640,7 +639,6 @@
       brandInit.hidden = false;
       modalImg.hidden = true;
       modalFallback.hidden = false;
-      hint.hidden = false;
       return;
     }
 
@@ -654,14 +652,12 @@
       modalImg.alt = `${data.name} profile photo`;
       modalImg.hidden = false;
       modalFallback.hidden = true;
-      hint.hidden = true;
     };
     probe.onerror = () => {
       brandImg.hidden = true;
       brandInit.hidden = false;
       modalImg.hidden = true;
       modalFallback.hidden = false;
-      hint.hidden = false;
     };
     probe.src = data.photo;
   }

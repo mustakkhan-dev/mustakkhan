@@ -1069,24 +1069,6 @@ dialog::backdrop {
   color: var(--muted);
 }
 
-.photo-hint {
-  margin: 1rem 0 0;
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-.photo-hint-text {
-  margin: 0 0 0.7rem;
-}
-.photo-hint code {
-  font-family: var(--font-mono);
-  background: var(--surface-alt);
-  padding: 0.1rem 0.35rem;
-  border-radius: 4px;
-}
-.photo-upload-btn {
-  width: 100%;
-}
-
 #cinemaDialog {
   color-scheme: dark;
   background: #0d1117;
