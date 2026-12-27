@@ -784,8 +784,17 @@ iframe {
 /* Projects */
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1.15rem;
+}
+
+.projects-grid .project-card {
+  grid-column: span 2;
+}
+
+.projects-grid .project-card:nth-child(4):nth-last-child(2),
+.projects-grid .project-card:nth-child(5):last-child {
+  grid-column: span 3;
 }
 
 .project-card {
@@ -820,6 +829,8 @@ iframe {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .project-desc {
@@ -1247,6 +1258,11 @@ dialog::backdrop {
   }
   .projects-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .projects-grid .project-card,
+  .projects-grid .project-card:nth-child(4):nth-last-child(2),
+  .projects-grid .project-card:nth-child(5):last-child {
+    grid-column: auto;
   }
   .stats-bar {
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));

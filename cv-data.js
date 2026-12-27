@@ -106,11 +106,29 @@ window.CV_DATA = {
 
   projects: [
     {
+      title: "SecureVault – Digital Document Vault",
+      year: "11/2026",
+      description:
+        "Cloud-native document vault designed to securely store, manage, and share sensitive records using private encrypted storage, revocable time-limited links, automated expiry alerts, and security activity auditing.",
+      tags: ["AWS", "Cloud Security", "Serverless", "Terraform", "DevOps"],
+      liveUrl: "",
+      codeUrl: ""
+    },
+    {
       title: "CloudOps Nexus – CI/CD Pipeline",
       year: "10/2026",
       description:
         "End-to-end CI/CD pipeline automating application building, testing, and deployment using Jenkins, Docker, Kubernetes, and AWS — with Terraform provisioning and Prometheus & Grafana monitoring.",
       tags: ["Jenkins", "Docker", "Kubernetes", "AWS", "Terraform", "Grafana"],
+      liveUrl: "",
+      codeUrl: ""
+    },
+    {
+      title: "RecruitIQ – Intelligent Recruitment Platform",
+      year: "10/2026",
+      description:
+        "Cloud-based recruitment platform designed to simplify hiring workflows, improve candidate management, and streamline communication between recruiters and job applicants.",
+      tags: ["Cloud Computing", "Web Platform", "AWS", "CUTM"],
       liveUrl: "",
       codeUrl: ""
     },
@@ -124,11 +142,11 @@ window.CV_DATA = {
       codeUrl: ""
     },
     {
-      title: "RecruitIQ – Intelligent Recruitment Platform",
-      year: "10/2026",
+      title: "Serverless To-Do List Application",
+      year: "06/2026 – 07/2026",
       description:
-        "Cloud-based recruitment platform designed to simplify hiring workflows, improve candidate management, and streamline communication between recruiters and job applicants.",
-      tags: ["Cloud Computing", "Web Platform", "AWS", "CUTM"],
+        "Cloud-powered task management application enabling users to create, view, edit, and delete tasks via a scalable serverless backend built with AWS Lambda, Amazon API Gateway, and DynamoDB.",
+      tags: ["AWS Lambda", "API Gateway", "DynamoDB", "Serverless", "REST API"],
       liveUrl: "",
       codeUrl: ""
     }
