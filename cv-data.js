@@ -2,9 +2,9 @@
  * ============================================================
  *  VIDEO CV CONFIGURATION — MUSTAK KHAN
  * ============================================================
- *  Edit this single file anytime to update your live portfolio.
- *  Tip: Click "Customize" in the header to edit live and
- *  download an updated cv-data.js file.
+ *  Only you can edit this file via your GitHub account.
+ *  To offer a direct PDF resume download for recruiters:
+ *  upload your PDF to the repo root named "Mustak-Khan-CV.pdf".
  */
 
 window.CV_DATA = {
@@ -19,8 +19,9 @@ window.CV_DATA = {
   phone: "",
   website: "",
   linkedin: "https://www.linkedin.com/in/mustakkhan66",
-  github: "",
+  github: "https://github.com/mustakkhan-dev",
   resumeLabel: "Download CV",
+  resumePdf: "./Mustak-Khan-CV.pdf",
 
   summary:
     "I am a Computer Science student with a strong interest in Cloud Computing and AWS. I have hands-on knowledge of cloud fundamentals, virtualization, networking, core AWS services, Python, and SQL. As a fast learner who enjoys exploring new technologies and building practical projects, I aim to grow a career in cloud engineering while contributing meaningful value to a team.",

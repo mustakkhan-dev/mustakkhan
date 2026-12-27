@@ -535,38 +535,46 @@
   }
 
   /* ------------------------------------------------------------
-   *  THEME SWITCHER (System / Light / Dark)
+   *  TWO-STATE LIGHT / DARK TOGGLE
    * ------------------------------------------------------------ */
   const metaScheme = document.querySelector('meta[name="color-scheme"]');
+  const systemDarkQuery = window.matchMedia("(prefers-color-scheme: dark)");
 
-  function getSavedScheme() {
-    try { return localStorage.getItem("color-scheme"); } catch (_) { return null; }
+  function getSystemScheme() {
+    return systemDarkQuery.matches ? "dark" : "light";
   }
 
-  function setScheme(value) {
-    if (value === "light" || value === "dark") {
-      metaScheme.content = value;
-      try { localStorage.setItem("color-scheme", value); } catch (_) {}
+  function getRenderedScheme() {
+    if (metaScheme.content === "dark" || metaScheme.content === "light") {
+      return metaScheme.content;
+    }
+    return getSystemScheme();
+  }
+
+  function updateThemeAriaLabel() {
+    const target = getRenderedScheme() === "dark" ? "light" : "dark";
+    el("themeToggleBtn").setAttribute("aria-label", `Switch to ${target} theme`);
+  }
+
+  function toggleColorScheme() {
+    const target = getRenderedScheme() === "dark" ? "light" : "dark";
+    if (target !== getSystemScheme()) {
+      metaScheme.content = target;
+      try { localStorage.setItem("color-scheme", target); } catch (_) {}
     } else {
       metaScheme.content = "light dark";
       try { localStorage.removeItem("color-scheme"); } catch (_) {}
     }
-    syncSchemeButtons();
-  }
-
-  function syncSchemeButtons() {
-    const saved = getSavedScheme() || "system";
-    document.querySelectorAll(".seg-btn").forEach((b) => {
-      b.classList.toggle("is-active", b.dataset.scheme === saved);
-    });
+    updateThemeAriaLabel();
   }
 
   window.addEventListener("storage", (e) => {
     if (e.key === "color-scheme") {
       metaScheme.content = e.newValue ?? "light dark";
-      syncSchemeButtons();
+      updateThemeAriaLabel();
     }
   });
+  systemDarkQuery.addEventListener("change", updateThemeAriaLabel);
 
   if (!("closedBy" in HTMLDialogElement.prototype)) {
     const outside = (e, dialog) => {
@@ -578,6 +586,37 @@
       dialog.addEventListener("pointerdown", (e) => { pressedOutside = outside(e, dialog); });
       dialog.addEventListener("pointerup", (e) => { if (pressedOutside && outside(e, dialog)) dialog.close(); });
     });
+  }
+
+  /* ------------------------------------------------------------
+   *  DIRECT PDF CV DOWNLOAD (with print-to-PDF fallback)
+   * ------------------------------------------------------------ */
+  let hasUploadedPdf = false;
+
+  async function detectUploadedPdf() {
+    if (!data.resumePdf) return;
+    try {
+      const res = await fetch(data.resumePdf, { method: "HEAD", cache: "no-store" });
+      hasUploadedPdf = res.ok && (res.headers.get("content-type") || "").toLowerCase().includes("pdf");
+    } catch (_) {
+      hasUploadedPdf = false;
+    }
+  }
+
+  function handleDownloadCv() {
+    if (hasUploadedPdf && data.resumePdf) {
+      const link = document.createElement("a");
+      link.href = data.resumePdf;
+      const filename = data.resumePdf.split("/").pop() || "CV.pdf";
+      link.download = filename;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      return;
+    }
+    window.print();
   }
 
   /* ------------------------------------------------------------
@@ -601,6 +640,7 @@
     }
   }
 
+  el("themeToggleBtn").addEventListener("click", toggleColorScheme);
   el("centerPlayBtn").addEventListener("click", playReel);
   el("togglePlayBtn").addEventListener("click", () => (reelState.playing ? pauseReel() : playReel()));
   el("heroWatchBtn").addEventListener("click", () => {
@@ -616,7 +656,7 @@
   el("exportWebmBtn").addEventListener("click", exportWebmVideo);
   el("copyEmailBtn").addEventListener("click", copyEmail);
   el("contactCopyBtn").addEventListener("click", copyEmail);
-  el("printBtn").addEventListener("click", () => window.print());
+  el("printBtn").addEventListener("click", handleDownloadCv);
 
   const cinemaDialog = el("cinemaDialog");
   el("openCinemaBtn").addEventListener("click", () => {
@@ -632,71 +672,6 @@
     playReel();
   });
   cinemaDialog.addEventListener("close", () => el("cinemaVideo").pause());
-
-  el("openCustomizeBtn").addEventListener("click", () => {
-    el("inputName").value = data.name;
-    el("inputRole").value = data.role;
-    el("inputTagline").value = data.tagline;
-    el("inputLocation").value = data.location;
-    el("inputEmail").value = data.email;
-    el("inputVideoMode").value = data.video.type || "reel";
-    el("inputVideoUrl").value = data.video.type === "reel" ? "" : data.video.src || "";
-    syncSchemeButtons();
-    el("customizeDialog").showModal();
-  });
-
-  document.querySelectorAll(".seg-btn").forEach((btn) => {
-    btn.addEventListener("click", () => setScheme(btn.dataset.scheme));
-  });
-
-  el("inputVideoFile").addEventListener("change", (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (reelState.localObjectUrl) URL.revokeObjectURL(reelState.localObjectUrl);
-    reelState.localObjectUrl = URL.createObjectURL(file);
-    el("inputVideoMode").value = "mp4";
-    el("inputVideoUrl").value = reelState.localObjectUrl;
-    showToast(`Loaded local preview: ${file.name}`);
-  });
-
-  el("applyCustomBtn").addEventListener("click", () => {
-    data.name = el("inputName").value.trim() || data.name;
-    data.initials = deriveInitials(data.name);
-    data.role = el("inputRole").value.trim() || data.role;
-    data.tagline = el("inputTagline").value.trim() || data.tagline;
-    data.location = el("inputLocation").value.trim() || data.location;
-    data.email = el("inputEmail").value.trim() || data.email;
-    data.video.type = el("inputVideoMode").value;
-    data.video.src = el("inputVideoUrl").value.trim();
-
-    renderProfile();
-    el("customizeDialog").close();
-    showToast("Video CV updated.");
-  });
-
-  el("downloadConfigBtn").addEventListener("click", () => {
-    const exported = structuredClone(data);
-    exported.name = el("inputName").value.trim() || exported.name;
-    exported.initials = deriveInitials(exported.name);
-    exported.role = el("inputRole").value.trim() || exported.role;
-    exported.tagline = el("inputTagline").value.trim() || exported.tagline;
-    exported.location = el("inputLocation").value.trim() || exported.location;
-    exported.email = el("inputEmail").value.trim() || exported.email;
-    exported.video.type = el("inputVideoMode").value;
-    const rawUrl = el("inputVideoUrl").value.trim();
-    exported.video.src = rawUrl.startsWith("blob:") ? "./intro.mp4" : rawUrl;
-
-    const blob = new Blob([`window.CV_DATA = ${JSON.stringify(exported, null, 2)};\n`], {
-      type: "application/javascript"
-    });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "cv-data.js";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 3000);
-    showToast("Downloaded cv-data.js.");
-  });
 
   function initScrollRevealFallback() {
     if (
@@ -722,5 +697,7 @@
 
   renderProfile();
   updateScrubberUI();
+  updateThemeAriaLabel();
+  detectUploadedPdf();
   initScrollRevealFallback();
 })();

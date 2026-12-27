@@ -39,9 +39,15 @@
       </nav>
 
       <div class="header-actions">
-        <button type="button" class="btn btn-ghost btn-sm" id="openCustomizeBtn" aria-label="Customize CV details and theme">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-          <span>Customize</span>
+        <button type="button" class="btn btn-ghost btn-sm theme-toggle" id="themeToggleBtn" aria-label="Toggle color theme">
+          <span class="theme-option theme-to-light">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+            <span>Light</span>
+          </span>
+          <span class="theme-option theme-to-dark">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            <span>Dark</span>
+          </span>
         </button>
         <button type="button" class="btn btn-primary btn-sm" id="printBtn">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -242,76 +248,6 @@
       <button type="button" class="btn btn-primary btn-sm" id="cinemaPlayBtn">Play</button>
       <button type="button" class="btn btn-secondary btn-sm" id="cinemaRestartBtn">Restart</button>
       <span class="timecode" id="cinemaTimecode">0:00 / 0:30</span>
-    </div>
-  </dialog>
-
-  <!-- Customize & Theme Modal -->
-  <dialog id="customizeDialog" closedby="any" aria-labelledby="customizeTitle">
-    <div class="dialog-header">
-      <h1 id="customizeTitle" class="dialog-title">Customize CV</h1>
-      <form method="dialog">
-        <button type="submit" class="icon-btn" aria-label="Close customizer">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-        </button>
-      </form>
-    </div>
-
-    <div class="dialog-body">
-      <div class="field-group">
-        <span class="field-label">Appearance</span>
-        <div class="segmented" role="radiogroup" aria-label="Color theme">
-          <button type="button" class="seg-btn" data-scheme="system" id="schemeSystem">System</button>
-          <button type="button" class="seg-btn" data-scheme="light" id="schemeLight">Light</button>
-          <button type="button" class="seg-btn" data-scheme="dark" id="schemeDark">Dark</button>
-        </div>
-      </div>
-
-      <div class="form-grid">
-        <label class="field">
-          <span class="field-label">Full Name</span>
-          <input type="text" id="inputName" autocomplete="name">
-        </label>
-        <label class="field">
-          <span class="field-label">Role / Title</span>
-          <input type="text" id="inputRole">
-        </label>
-        <label class="field field-full">
-          <span class="field-label">Headline Summary</span>
-          <input type="text" id="inputTagline">
-        </label>
-        <label class="field">
-          <span class="field-label">Location</span>
-          <input type="text" id="inputLocation">
-        </label>
-        <label class="field">
-          <span class="field-label">Email</span>
-          <input type="email" id="inputEmail" autocomplete="email">
-        </label>
-        <label class="field">
-          <span class="field-label">Video Source</span>
-          <select id="inputVideoMode">
-            <option value="reel">Built-in Animated Showreel</option>
-            <option value="youtube">YouTube Link</option>
-            <option value="mp4">Local / Hosted MP4 Video</option>
-          </select>
-        </label>
-        <label class="field">
-          <span class="field-label">Video URL</span>
-          <input type="url" id="inputVideoUrl" placeholder="https://youtube.com/watch?v=...">
-        </label>
-        <label class="field field-full">
-          <span class="field-label">Preview Your Own Video File (stays local in your browser)</span>
-          <input type="file" id="inputVideoFile" accept="video/mp4,video/webm,video/quicktime">
-        </label>
-      </div>
-
-      <div class="dialog-actions">
-        <button type="button" class="btn btn-secondary btn-sm" id="downloadConfigBtn">Download cv-data.js</button>
-        <button type="button" class="btn btn-primary btn-sm" id="applyCustomBtn">Apply Changes</button>
-      </div>
-      <p class="hint-text">
-        Edit live to preview and export a personalized video, then download <code>cv-data.js</code> and upload to GitHub Pages.
-      </p>
     </div>
   </dialog>
 

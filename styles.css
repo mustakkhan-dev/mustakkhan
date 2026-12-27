@@ -289,6 +289,37 @@ iframe {
   color: var(--text);
 }
 
+/* Single-tap Light / Dark toggle (CSS-driven icons, zero flash) */
+.theme-toggle {
+  border-color: var(--border);
+}
+
+.theme-option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+}
+
+.theme-to-light {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-to-light {
+    display: inline-flex;
+  }
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .theme-to-dark {
+    display: none;
+  }
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-to-light {
+  display: inline-flex;
+}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .theme-to-dark {
+  display: none;
+}
+
 .icon-btn {
   display: inline-grid;
   place-items: center;
