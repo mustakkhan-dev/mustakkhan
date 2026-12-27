@@ -10,10 +10,11 @@
 window.CV_DATA = {
   name: "Mustak Khan",
   initials: "MK",
+  photo: "./profile.jpg",
   role: "Cloud Engineer",
   tagline:
-    "Computer Science student passionate about Cloud Computing, AWS infrastructure, networking, and automated CI/CD deployments.",
-  location: "Balasore, Odisha, India · Open to Remote",
+    "CSE Student | Aspiring AWS & DevOps Engineer | Cloud Infrastructure",
+  location: "Bhubaneswar, Odisha, India · Open to Remote",
   availability: "Open to cloud & internship roles",
   email: "mkhanmustak06@gmail.com",
   phone: "",
@@ -24,13 +25,12 @@ window.CV_DATA = {
   resumePdf: "./Mustak-Khan-CV.pdf",
 
   summary:
-    "I am a Computer Science student with a strong interest in Cloud Computing and AWS. I have hands-on knowledge of cloud fundamentals, virtualization, networking, core AWS services, Python, and SQL. As a fast learner who enjoys exploring new technologies and building practical projects, I aim to grow a career in cloud engineering while contributing meaningful value to a team.",
+    "Aspiring Cloud Engineer and Computer Science student with solid practical knowledge of AWS infrastructure, cloud fundamentals, virtualization, networking, Python, and SQL. Known for quickly absorbing new technologies and translating them into functional projects. Looking to apply these skills in a collaborative environment to help build and optimize cloud solutions.",
 
   stats: [
     { value: "3", label: "Cloud & DevOps projects" },
     { value: "10+", label: "AWS & DevOps tools" },
-    { value: "1", label: "Cloud internship (1Stop)" },
-    { value: "B.Tech", label: "CSE · 2024 – Present" }
+    { value: "1", label: "Cloud internship (1Stop)" }
   ],
 
   /**
@@ -53,7 +53,7 @@ window.CV_DATA = {
       kicker: "VIDEO CV · 2026",
       headline: "Mustak Khan",
       subline: "Cloud Engineer · B.Tech CSE",
-      detail: "Balasore, Odisha, India · Open to Remote",
+      detail: "Bhubaneswar, Odisha, India · Open to Remote",
       accent: "#3b82f6"
     },
     {

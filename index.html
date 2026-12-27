@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mustak Khan — Cloud Engineer | Video CV &amp; Portfolio</title>
-  <meta name="description" content="Portfolio and Video CV of Mustak Khan — Cloud Engineer &amp; B.Tech CSE student specializing in AWS, cloud networking, and DevOps.">
+  <meta name="description" content="Portfolio and Video CV of Mustak Khan — CSE Student | Aspiring AWS &amp; DevOps Engineer | Cloud Infrastructure.">
   <meta name="color-scheme" content="light dark">
   <script>
     try {
@@ -24,10 +24,13 @@
 
   <header class="site-header" id="top">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Home">
-        <span class="brand-mark" id="brandInitials">MK</span>
-        <span class="brand-name" id="brandName">Mustak Khan</span>
-      </a>
+      <div class="brand-group">
+        <button type="button" class="brand-mark brand-mark-btn" id="openPhotoBtn" aria-label="View profile photo">
+          <span id="brandInitials">MK</span>
+          <img id="brandPhotoImg" alt="Mustak Khan" hidden>
+        </button>
+        <a class="brand" href="#top" id="brandName">Mustak Khan</a>
+      </div>
 
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#about">About</a>
@@ -70,12 +73,12 @@
           <h1 class="hero-name" id="heroName">Mustak Khan</h1>
           <p class="hero-role" id="heroRole">Cloud Engineer</p>
           <p class="hero-tagline" id="heroTagline">
-            Computer Science student passionate about Cloud Computing, AWS infrastructure, networking, and automated CI/CD deployments.
+            CSE Student | Aspiring AWS &amp; DevOps Engineer | Cloud Infrastructure
           </p>
 
           <p class="hero-meta">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
-            <span id="heroLocation">Balasore, Odisha, India · Open to Remote</span>
+            <span id="heroLocation">Bhubaneswar, Odisha, India · Open to Remote</span>
           </p>
 
           <div class="hero-ctas">
@@ -248,6 +251,31 @@
       <button type="button" class="btn btn-primary btn-sm" id="cinemaPlayBtn">Play</button>
       <button type="button" class="btn btn-secondary btn-sm" id="cinemaRestartBtn">Restart</button>
       <span class="timecode" id="cinemaTimecode">0:00 / 0:30</span>
+    </div>
+  </dialog>
+
+  <!-- Profile Photo Modal (triggered by clicking MK) -->
+  <dialog id="photoDialog" closedby="any" aria-labelledby="photoDialogTitle">
+    <div class="dialog-header">
+      <h1 id="photoDialogTitle" class="dialog-title">Mustak Khan</h1>
+      <form method="dialog">
+        <button type="submit" class="icon-btn" aria-label="Close profile photo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </form>
+    </div>
+    <div class="photo-modal-body">
+      <div class="photo-frame" id="photoFrame">
+        <img id="modalPhotoImg" alt="Mustak Khan profile photo" hidden>
+        <div class="photo-fallback" id="modalPhotoFallback">
+          <span id="modalPhotoInitials">MK</span>
+        </div>
+      </div>
+      <p class="photo-name" id="photoModalName">Mustak Khan</p>
+      <p class="photo-role" id="photoModalRole">Cloud Engineer · Bhubaneswar, Odisha, India</p>
+      <p class="photo-hint" id="photoModalHint" hidden>
+        To display your photo here for everyone, upload <code>profile.jpg</code> to your GitHub repository root.
+      </p>
     </div>
   </dialog>
 

@@ -620,6 +620,53 @@
   }
 
   /* ------------------------------------------------------------
+   *  PROFILE PHOTO (MK badge + popup modal)
+   * ------------------------------------------------------------ */
+  function loadProfilePhoto() {
+    const brandImg = el("brandPhotoImg");
+    const brandInit = el("brandInitials");
+    const modalImg = el("modalPhotoImg");
+    const modalFallback = el("modalPhotoFallback");
+    const hint = el("photoModalHint");
+    const initials = data.initials || deriveInitials(data.name);
+
+    el("photoDialogTitle").textContent = data.name;
+    el("modalPhotoInitials").textContent = initials;
+    el("photoModalName").textContent = data.name;
+    el("photoModalRole").textContent = `${data.role} · ${data.location.split(" · ")[0]}`;
+
+    if (!data.photo) {
+      brandImg.hidden = true;
+      brandInit.hidden = false;
+      modalImg.hidden = true;
+      modalFallback.hidden = false;
+      hint.hidden = false;
+      return;
+    }
+
+    const probe = new Image();
+    probe.onload = () => {
+      brandImg.src = data.photo;
+      brandImg.alt = data.name;
+      brandImg.hidden = false;
+      brandInit.hidden = true;
+      modalImg.src = data.photo;
+      modalImg.alt = `${data.name} profile photo`;
+      modalImg.hidden = false;
+      modalFallback.hidden = true;
+      hint.hidden = true;
+    };
+    probe.onerror = () => {
+      brandImg.hidden = true;
+      brandInit.hidden = false;
+      modalImg.hidden = true;
+      modalFallback.hidden = false;
+      hint.hidden = false;
+    };
+    probe.src = data.photo;
+  }
+
+  /* ------------------------------------------------------------
    *  EVENTS
    * ------------------------------------------------------------ */
   let toastTimer = null;
@@ -640,6 +687,7 @@
     }
   }
 
+  el("openPhotoBtn").addEventListener("click", () => el("photoDialog").showModal());
   el("themeToggleBtn").addEventListener("click", toggleColorScheme);
   el("centerPlayBtn").addEventListener("click", playReel);
   el("togglePlayBtn").addEventListener("click", () => (reelState.playing ? pauseReel() : playReel()));
@@ -696,6 +744,7 @@
   }
 
   renderProfile();
+  loadProfilePhoto();
   updateScrubberUI();
   updateThemeAriaLabel();
   detectUploadedPdf();

@@ -197,10 +197,15 @@ iframe {
   min-height: 66px;
 }
 
-.brand {
+.brand-group {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: -0.02em;
@@ -209,14 +214,37 @@ iframe {
 .brand-mark {
   display: grid;
   place-items: center;
-  width: 30px;
-  height: 30px;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
   background: var(--text);
   color: var(--bg);
   font-size: 0.76rem;
   font-weight: 800;
   letter-spacing: 0.03em;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--border);
+}
+
+.brand-mark-btn {
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.brand-mark-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand-mark [hidden] {
+  display: none !important;
 }
 
 .site-nav {
@@ -663,7 +691,7 @@ iframe {
 
 .stats-bar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   margin-top: 2.4rem;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
@@ -985,6 +1013,74 @@ dialog::backdrop {
   width: min(620px, calc(100% - 2rem));
 }
 
+#photoDialog {
+  width: min(400px, calc(100% - 2rem));
+}
+
+.photo-modal-body {
+  padding: 1.6rem 1.4rem 1.8rem;
+  text-align: center;
+}
+
+.photo-frame {
+  width: 220px;
+  height: 220px;
+  margin: 0 auto 1.15rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid var(--border-strong);
+  background: var(--surface-alt);
+  display: grid;
+  place-items: center;
+}
+
+.photo-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.photo-frame [hidden] {
+  display: none !important;
+}
+
+.photo-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: var(--text);
+  color: var(--bg);
+  font-size: 3.4rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.photo-name {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.photo-role {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.photo-hint {
+  margin: 0.9rem 0 0;
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+.photo-hint code {
+  font-family: var(--font-mono);
+  background: var(--surface-alt);
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+}
+
 #cinemaDialog {
   color-scheme: dark;
   background: #0d1117;
@@ -1165,17 +1261,20 @@ dialog::backdrop {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .stats-bar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   }
   .stat-item:nth-child(2) {
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child {
     border-right: 0;
   }
   .stat-item:nth-child(1),
   .stat-item:nth-child(2) {
-    border-bottom: 1px solid var(--border);
+    border-bottom: 0;
   }
   .stat-item:nth-child(3) {
-    padding-left: 0;
+    padding-left: 1.25rem;
   }
 }
 
